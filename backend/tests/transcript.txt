@@ -1,0 +1,283 @@
+[4.0s]: This video is for students and teachers 
+who want to create animated educational  
+[8.2s]: videos for learning purposes. I will show 
+you how to recreate the following video.
+[55.2s]: Before we begin a gentle reminder, 
+if you have not subscribed to our  
+[58.6s]: channel please do subscribe. With 
+that out of the way let’s begin!
+[62.2s]: Use the link in the description and visit the 
+website of Animaker. Click on the create option  
+[66.8s]: on the center and sign up for a new account. You 
+will be redirected to the dashboard page. Here  
+[72.5s]: select the create option on the left, followed 
+by selecting create a video and blank page.
+[77.7s]: A new project will open.
+[79.9s]: On the center is the workspace. On the right-hand 
+side is the scenes section. Scenes are similar to  
+[85.5s]: what you call slides in a representation. As the 
+several slides combine to form a presentation  
+[90.9s]: several scenes combine to form a video.
+[94.4s]: On the bottom is the timeline. Within the 
+timeline we have three different timelines,  
+[98.5s]: starting from the animation timeline, 
+then we have the video and audio timeline  
+[103.5s]: and finally, we have the camera timeline.
+[105.7s]: On the left-hand side is the library, which 
+consists f r all the animated characters,  
+[111.1s]: properties, images, videos, and music tracks 
+that we will require to create this video.
+[116.2s]: Let’s start with adding an animated character to  
+[118.3s]: the scene. Select a character from the 
+library. You can also create a custom  
+[122.0s]: character using this ‘create your own 
+option under the my characters section.  
+[125.7s]: We have already made a detailed video on this. 
+I am adding the video link in the description.  
+[130.1s]: For this video, I will be using characters 
+that are already present in the library.
+[134.1s]: Once you add a character to the scene on the 
+right-hand side, you can notice the actions tab.  
+[138.2s]: There are more than 500 different 
+actions that can be applied to the  
+[140.9s]: character. I am going to select this 
+one where the character is talking.
+[145.5s]: Let’s add some color to the background. 
+Click anywhere over the workspace,  
+[149.9s]: and you can notice a new color 
+palette opening on the timeline.  
+[153.4s]: Click on it to change the color. You can also add 
+multiple colors using the plus icon over here.  
+[159.8s]: If you click on the option here, it will 
+control the direction of the colors.
+[165.0s]: Let’s add a title to the video. Open 
+the text section in the library and  
+[170.0s]: click on one of the text 
+boxes. Now type in the text.  
+[177.3s]: On the right-hand side, you 
+can notice the settings tab.  
+[181.4s]: Options here let you customize the text.
+[185.0s]: On the timeline, you can notice a purple 
+bar. This represents the duration for  
+[189.6s]: which the text is going to be visible. I 
+want the text to appear a little later,  
+[195.1s]: so I’m going to drag and move the left edge of 
+the purple bar towards the right. According to  
+[200.2s]: the current position of the bar the text 
+will appear after the first 2 seconds.
+[204.9s]: On the bottom of the settings tab, you can 
+notice a couple of options named enter effect  
+[208.9s]: and exit effect. These options let you 
+add animation effects to the elements.  
+[213.5s]: Let’s add an entry animation effect to the text. 
+You can adjust the duration of animation effects  
+[219.2s]: by adjusting the length of this pink bar.
+[222.1s]: I also want to add a property 
+that represents the title.  
+[225.4s]: So I am selecting the properties section 
+and searching for the word lungs.  
+[235.4s]: I am adjusting its duration in the timeline 
+and adding an animation effect to it.
+[244.0s]: Right now, you can see that the duration of the 
+scene is 10 secs. But I want it to be 5 sec. To  
+[249.6s]: increase or decrease the duration of a scene, 
+use these + and - options over the timeline.
+[260.2s]: Click on the play icon above the timeline 
+to have a preview of the current scene.
+[269.4s]: I want to add a voice-over to this 
+character. To add a voice-over,  
+[273.3s]: click on the character. You can notice a bunch of 
+options along with the character. This is called  
+[278.6s]: the item menu. Within the item menu, you have 
+an option called add voice over. Click on it.  
+[284.0s]: You will get three more options. The record voice 
+option allows you to directly record your voice.  
+[289.8s]: Click on the blue-colored option, record your 
+voice and add it to the character. The upload  
+[295.9s]: option allows you to add pre-recorded 
+audio as a voice-over to the character.  
+[300.3s]: For this video, I want to use the second 
+option, the Text to speech option.
+[305.5s]: I am just pasting the text over here. Select the 
+gender, language and choose among the different  
+[318.1s]: voices. Click on the play option to have a 
+preview. You can change the speed, pitch, and  
+[322.3s]: volume to make it sound more natural. You can also 
+add break and breath effects between the words.
+[333.4s]: If you are a paid user, you can 
+use the auto-enhance option.  
+[343.7s]: Once you are fine with the 
+audio, select the sync option.
+[351.4s]: Let’s have a preview. Looks good. 
+Let’s create the next scene. Go  
+[359.5s]: to the scene section on the right-hand 
+side and click on the new scene option.
+[363.4s]: Let’s add the voice-over first so that we can 
+create the visuals accordingly. In the previous  
+[369.1s]: scene, we saw how to add a voice-over to 
+a character in the video. In this scene,  
+[373.0s]: we will be adding it just over the video. 
+Similar to how it's done in documentary movies.  
+[377.3s]: Switch to the video and audio timeline 
+and select the add voice-over option.
+[381.9s]: Now select the desired method. I 
+am using the text to speech option.  
+[388.6s]: Copy the text from the script 
+and paste it over here.
+[394.7s]: Reduce the scene’s duration to 7 secs 
+to match the duration of the audio.
+[411.4s]: Let's create visuals that match the 
+audio. When the audio mentions fuel,  
+[416.6s]: I want to show a person riding a vehicle,  
+[419.0s]: and when it talks about oxygen, I want to show 
+someone doing a physical activity like playing.
+[424.5s]: Select a character from the library and choose an 
+action in which the character is riding a vehicle.  
+[435.1s]: I want this character to enter from 
+the left and exit to the right.  
+[439.0s]: So I am selecting the 
+animation effects accordingly.  
+[445.8s]: Around the time this character leaves, 
+I want to bring in the second character.  
+[452.7s]: Let’s choose this kid character and 
+select an action in which he is playing.  
+[468.1s]: I am applying the animation effects.
+[472.9s]: I want to add text while each 
+of these characters appears.
+[518.9s]: Let’s have a preview.
+[519.0s]: Let’s add some extra glow to 
+the text. Select the text.  
+[522.9s]: On the item menu of the text, you 
+can notice an option named effects.  
+[526.3s]: Click on it, and on the right-hand side, you can 
+notice a set of effects. Select the glow option.
+[530.7s]: IN the same way, apply the 
+effects to the second text too.
+[544.2s]: That’s it. We have completed scene 2.
+[548.2s]: Add a new scene. Add the voice-over 
+using the text to speech option  
+[552.8s]: and adjust the scene duration. (preview).
+[565.4s]: In this  
+[572.2s]: scene, we are going to show oxygen molecules 
+reaching the human body to match the audio.  
+[577.2s]: First, we will add the human body to the scene, 
+and then we will animate the oxygen molecules.
+[583.1s]: Go to the properties section of the 
+library and search for the word human body.  
+[596.2s]: I am going to keep this in the center of the 
+workspace. Let's search for the oxygen molecule.  
+[602.6s]: I want this molecule structure to enter 
+the scene from different directions  
+[606.6s]: and reach the body. We can use the smart move 
+option for these kinds of custom animations.  
+[611.6s]: Go to the item menu of the property, and you can 
+find the option. Click on it. Now on the timeline,  
+[617.4s]: you can notice two thumbs. Consider them as 
+points A and B, between which the molecule moves.  
+[623.2s]: You can add multiple points, but I 
+just need two points for this scene.  
+[627.8s]: Adjust the distance between the thumbs 
+to control the duration of the animation.
+[643.0s]: Now I want several of these molecules 
+coming from different directions.  
+[647.0s]: Copy the current molecule on 
+the timeline and paste it again.  
+[655.7s]: On the workspace, use the rotate option 
+and place it in a different direction.  
+[674.6s]: Also, adjust the position in the timeline 
+to make sure the molecules enter the scene  
+[678.7s]: at slightly different timing. Repeat this process 
+and multiple molecules from different directions.
+[687.1s]: Let’s have a preview.
+[690.9s]: Create the next scene. Add the voice-over 
+and reduce the extra duration in the scene.
+[743.4s]: The visual for this scene is simple. 
+I just want to show a guy breathing.  
+[747.9s]: Go to the character section of the 
+library and select a character.  
+[751.0s]: Now go to the Actions tab and find the 
+breathing action. I want to show only the  
+[757.7s]: face of the character. So I am increasing the 
+character’s size and placing it in the center.
+[770.2s]: Let’s move on to the next 
+scene. I’ve added the voice-over  
+[783.1s]: and adjusted the scene duration. 
+Let’s hear the voice-over.
+[793.0s]: I want to show the molecules 
+moving through the lungs.  
+[796.6s]: Let’s add the lungs from the properties section. 
+Now we will use the smart move option and make the  
+[801.5s]: oxygen molecule move through the lungs. Last time 
+we saw how to move an object between 2 points.  
+[807.9s]: This time we will see how to move it through 
+more than 2 points. Select the smart move option.  
+[820.3s]: From here I want the molecule to move inside 
+the lungs. For that go to the timeline,  
+[828.6s]: move the playhead and click on the + icon. 
+Now adjust the position on the workspace.
+[839.4s]: As you can see the molecule moves in a straight 
+path whereas the path in the lungs looks curved.  
+[845.4s]: Let's fix it. The dotted white lines represent the 
+path in which they travel. If you keep the pointer  
+[851.0s]: over it, the pointer changes to a glove. Now click 
+and drag the path to change it to a curved one.
+[873.8s]: In the same way, let’s add one 
+more molecule for the right side.
+[885.8s]: Let’s highlight the different parts of 
+the lungs using the arrows and the text.  
+[890.6s]: Go to the properties section and add an arrow.  
+[909.4s]: Now add the text.
+[959.9s]: Let’s have a preview of the scene.
+[963.2s]: Add a new scene. Add the 
+voice-over and adjust the duration.
+[980.2s]: This scene talks about how 
+oxygen reaches the different  
+[982.8s]: parts of the body from the lungs through blood.
+[986.2s]: To visually represent this place the lungs 
+and surround it with different organs.  
+[991.2s]: For this, we are going to 
+use this properties section.
+[1006.6s]: Now to show the blood vessels go to the 
+properties section and search for the word  
+[1011.3s]: creepers. Select a creeper and change its color 
+to shades of red using the option over here.
+[1023.9s]: Now place it between the lungs and 
+one of the organs in the scene.  
+[1047.6s]: Apply the wipe animation effect 
+based on the direction in which  
+[1051.1s]: the organ is placed. For the organs placed 
+on the left select the animation effect wipe  
+[1058.5s]: from the right. For the organs placed on the right 
+select wipe from the left. These animation effects  
+[1064.9s]: will make the blood vessels look like they are 
+moving from the lungs towards the other organs.  
+[1070.1s]: Also, make sure the lungs and the other 
+organs are placed above the blood vessels.  
+[1074.3s]: You can do this by using the arrangements option 
+present at the bottom of the settings tab.
+[1080.2s]: Click on the preview option.
+[1087.2s]: Let's add a transition effect between the scenes. 
+Go to the scene section in the library and click  
+[1091.5s]: on the option between the two scenes. Now 
+select the transition effect that you want.
+[1108.9s]: To add a music track go to the music 
+section in the library and search  
+[1112.6s]: for a music track. There are more than 30000 
+copyright-free music tracks that you can use. 
+[1125.2s]: Click on a track to apply it to the 
+video. Now go to the timeline and  
+[1128.7s]: select the audio track and you can find a set 
+of options. Reduce the volume of the track  
+[1133.8s]: to make sure that it doesn’t affect the 
+voice-over tracks that we added earlier.
+[1137.8s]: To have a preview of all the scenes together 
+use the preview option at the top near the  
+[1146.9s]: publish option.
+[1185.0s]: To download the video, click on the publish 
+option, followed by selecting the download video  
+[1189.8s]: option and then download. You will be redirected 
+to a download page once your video is ready.
+[1195.5s]: Now you know how to create 
+an animated educational video  
+[1198.6s]: by yourself! So what are you waiting for? 
+Create an animated video and amaze your class!
