@@ -264,7 +264,6 @@ def render_motion_graphics_clip(slide, base_layout_class, theme, duration, fps=8
                     frame.paste(img_thumb, (px, py), img_thumb)
 
         # Scale down to keep compilation super-fast (640x360 NEAREST on Render cloud to avoid 100s timeout)
-        import os
         is_render = "RENDER" in os.environ
         target_size = (640, 360) if is_render else (960, 540)
         resample_algo = Image.Resampling.NEAREST if is_render else Image.Resampling.BILINEAR
