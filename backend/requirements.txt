@@ -20,3 +20,4 @@ pillow==11.3.0
 python-dotenv==1.2.2
 gtts
 gunicorn
+numpy
