@@ -1,8 +1,17 @@
 import fitz
-import easyocr
 import os
 
-reader = easyocr.Reader(['en'])
+reader = None
+
+def get_ocr_reader():
+    global reader
+    if reader is None:
+        try:
+            import easyocr
+            reader = easyocr.Reader(['en'])
+        except ImportError:
+            raise ImportError("OCR is disabled on this server instance because PyTorch/EasyOCR is not installed.")
+    return reader
 
 
 def has_text(filepath):
@@ -69,7 +78,7 @@ def extract_pdf_ocr(file_path):
         image_path = f"page_{page_num}.png"
         pix.save(image_path)
 
-        result = reader.readtext(image_path)
+        result = get_ocr_reader().readtext(image_path)
         for item in result:
             text += item[1] + " "
         text += "\n"
@@ -89,7 +98,7 @@ def read_txt(file_path):
 
 
 def read_image(file_path):
-    result = reader.readtext(file_path)
+    result = get_ocr_reader().readtext(file_path)
 
     text = ""
 
