@@ -136,8 +136,10 @@ class VideoService:
                 if i > 0:
                     duration += padding
 
-            # Render slide as a dynamic motion graphics clip at 8 FPS
-            clip = render_motion_graphics_clip(slide, BaseLayout, self.renderer.theme, duration, fps=8)
+            # Render slide as a dynamic motion graphics clip (lower FPS on Render cloud to compile faster)
+            is_render = "RENDER" in os.environ
+            fps = 6 if is_render else 8
+            clip = render_motion_graphics_clip(slide, BaseLayout, self.renderer.theme, duration, fps=fps)
 
             if slide_audio:
                 clip = _attach_audio(clip, slide_audio)
@@ -217,25 +219,31 @@ class VideoService:
                 composite.close()
             except Exception as e:
                 print("[ERROR] Failed to overlay avatar video:", e)
+                is_render = "RENDER" in os.environ
+                render_fps = 6 if is_render else 8
+                render_threads = 1 if is_render else 4
                 final = _attach_audio(final, final_mixed_audio)
                 final.write_videofile(
                     output_path,
-                    fps=8,
+                    fps=render_fps,
                     codec="libx264",
                     audio_codec="aac",
-                    threads=4,
+                    threads=render_threads,
                     preset="ultrafast"
                 )
                 audio_output_path = output_path.replace(".mp4", ".wav")
                 final.audio.write_audiofile(audio_output_path, fps=44100, logger=None)
-        else:
+            is_render = "RENDER" in os.environ
+            render_fps = 6 if is_render else 8
+            render_threads = 1 if is_render else 4
+            
             final = _attach_audio(final, final_mixed_audio)
             final.write_videofile(
                 output_path,
-                fps=8,
+                fps=render_fps,
                 codec="libx264",
                 audio_codec="aac",
-                threads=4,
+                threads=render_threads,
                 preset="ultrafast"
             )
             audio_output_path = output_path.replace(".mp4", ".wav")

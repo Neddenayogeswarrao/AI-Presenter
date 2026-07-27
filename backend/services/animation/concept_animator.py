@@ -263,8 +263,13 @@ def render_motion_graphics_clip(slide, base_layout_class, theme, duration, fps=8
                     py = 360 - new_h // 2
                     frame.paste(img_thumb, (px, py), img_thumb)
 
-        # Scale down to qHD (960x540) to keep compilation super-fast!
-        frame_resized = frame.resize((960, 540), Image.Resampling.BILINEAR)
+        # Scale down to keep compilation super-fast (640x360 NEAREST on Render cloud to avoid 100s timeout)
+        import os
+        is_render = "RENDER" in os.environ
+        target_size = (640, 360) if is_render else (960, 540)
+        resample_algo = Image.Resampling.NEAREST if is_render else Image.Resampling.BILINEAR
+        
+        frame_resized = frame.resize(target_size, resample_algo)
         frames.append(np.array(frame_resized))
 
     clip = ImageSequenceClip(frames, fps=fps)
