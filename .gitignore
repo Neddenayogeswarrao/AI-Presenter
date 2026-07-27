@@ -1,0 +1,40 @@
+# Virtual Environment (Too large for Git)
+venv/
+.venv/
+env/
+ENV/
+*.venv
+
+# Python Bytecode & Cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Database Files (Security & Data integrity)
+database.db
+backend/database.db
+*.db
+*.sqlite3
+
+# Dynamic Project Storage Folders (Heavy media)
+outputs/
+backend/outputs/
+uploads/
+backend/uploads/
+
+# Piper TTS Models & Binaries (Over 100MB of ONNX model files)
+piper/
+backend/piper/
+
+# Operating System & IDE configurations
+.vscode/
+.idea/
+.project
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

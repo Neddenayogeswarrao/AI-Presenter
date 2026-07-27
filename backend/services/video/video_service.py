@@ -248,6 +248,15 @@ class VideoService:
             c.close()
         final.close()
 
+        # Cleanup temporary slide audio files to keep project disk usage small
+        for slide in slides:
+            audio_p = slide.get("audio_path")
+            if audio_p and os.path.exists(audio_p):
+                try:
+                    os.remove(audio_p)
+                except Exception as cleanup_err:
+                    print(f"[WARNING] Failed to remove temp audio {audio_p}: {cleanup_err}")
+
         print("===================================")
         print("[SUCCESS] Video Generated Successfully")
         print(output_path)

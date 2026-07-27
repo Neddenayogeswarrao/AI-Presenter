@@ -25,6 +25,7 @@ document.addEventListener("DOMContentLoaded", () => {
     setupUploadListeners();
     setupPipelineListeners();
     setupChatListeners();
+    setupVoiceAssistantListeners();
     makeStepsClickable();
 });
 
@@ -191,7 +192,10 @@ async function loadProject(projectId) {
 
         // Bind players
         document.getElementById("outputVideo").src = p.video;
-        document.getElementById("outputAudio").src = p.audio;
+        const outputAudio = document.getElementById("outputAudio");
+        if (outputAudio) {
+            outputAudio.src = p.audio;
+        }
 
         // Set active item styling in sidebar
         const items = document.querySelectorAll(".history-item");
@@ -548,7 +552,10 @@ function setupPipelineListeners() {
 
                 // Bind outputs
                 document.getElementById("outputVideo").src = data.video;
-                document.getElementById("outputAudio").src = data.audio;
+                const outputAudio = document.getElementById("outputAudio");
+                if (outputAudio) {
+                    outputAudio.src = data.audio;
+                }
 
                 // Reload sidebar history to include this new project
                 loadHistory();
@@ -948,4 +955,182 @@ function resetToStart() {
     document.getElementById("avatarFileInput").value = "";
     
     navigateToStep(1);
+}
+
+// ==========================================
+// INTERACTIVE LIVE VOICE ASSISTANT (SPEECH-TO-TEXT & TEXT-TO-SPEECH)
+// ==========================================
+function setupVoiceAssistantListeners() {
+    const btnVoiceMic = document.getElementById("btnVoiceMic");
+    const voiceStatus = document.getElementById("voiceAssistantStatus");
+    const voiceStatusDot = document.getElementById("voiceAssistantStatusDot");
+    const voiceQueryDisplay = document.getElementById("voiceQueryDisplay");
+    const outputVideo = document.getElementById("outputVideo");
+
+    let recognition = null;
+    let isListening = false;
+    let synth = window.speechSynthesis;
+    let speechUtterance = null;
+
+    // Check if Web Speech API is supported
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRecognition) {
+        voiceQueryDisplay.textContent = "Voice Assistant is not supported in this browser. Please use Google Chrome or Edge.";
+        btnVoiceMic.disabled = true;
+        return;
+    }
+
+    recognition = new SpeechRecognition();
+    recognition.lang = "en-US";
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+
+    // Event Handler: Start Voice Recording
+    btnVoiceMic.addEventListener("click", () => {
+        // If speaking, stop it
+        if (synth.speaking) {
+            synth.cancel();
+            resetVoiceStatus();
+            return;
+        }
+
+        if (isListening) {
+            recognition.stop();
+            return;
+        }
+
+        // Pause explainer video immediately when asking doubt
+        if (!outputVideo.paused) {
+            outputVideo.pause();
+        }
+
+        startListening();
+    });
+
+    function startListening() {
+        try {
+            isListening = true;
+            btnVoiceMic.style.backgroundColor = "rgba(239, 68, 68, 0.25)"; // red background
+            btnVoiceMic.style.borderColor = "#ef4444"; // red border
+            btnVoiceMic.innerHTML = "🛑";
+            voiceStatus.textContent = "Listening to your voice...";
+            voiceStatusDot.style.backgroundColor = "#ef4444"; // red dot
+            voiceStatusDot.style.boxShadow = "0 0 10px #ef4444";
+            voiceQueryDisplay.textContent = "Speak clearly. Click the red button to finish speaking.";
+
+            recognition.start();
+        } catch (err) {
+            console.error("Speech recognition start failed:", err);
+            resetVoiceStatus();
+        }
+    }
+
+    recognition.onresult = async (event) => {
+        const queryText = event.results[0][0].transcript;
+        console.log("Transcribed doubt:", queryText);
+
+        voiceQueryDisplay.innerHTML = `<strong>You asked:</strong> "${queryText}"`;
+        voiceStatus.textContent = "Thinking...";
+        voiceStatusDot.style.backgroundColor = "#f59e0b"; // amber dot
+        voiceStatusDot.style.boxShadow = "0 0 10px #f59e0b";
+        btnVoiceMic.innerHTML = "⏳";
+        btnVoiceMic.style.backgroundColor = "rgba(245, 158, 11, 0.25)";
+        btnVoiceMic.style.borderColor = "#f59e0b";
+
+        // Determine context (use current project extracted text or script)
+        const context = currentProject.text || currentProject.script || "No context loaded yet.";
+        const currentTimestamp = outputVideo.currentTime ? `[At video timestamp: ${Math.floor(outputVideo.currentTime)} seconds]` : "";
+        const messageToSend = `${currentTimestamp} User asked voice question: ${queryText}`;
+
+        try {
+            const response = await fetch("/api/chat", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ message: messageToSend, context: context })
+            });
+            const data = await response.json();
+
+            if (response.ok) {
+                const answer = data.response;
+                voiceQueryDisplay.innerHTML = `<strong>You:</strong> "${queryText}"<br><br><strong>AI Answer:</strong> ${answer}`;
+                speakResponse(answer);
+            } else {
+                voiceQueryDisplay.textContent = "Sorry, the AI could not process your doubt.";
+                resetVoiceStatus();
+            }
+        } catch (err) {
+            voiceQueryDisplay.textContent = "Network error. Failed to get doubt explanation.";
+            resetVoiceStatus();
+        }
+    };
+
+    recognition.onerror = (event) => {
+        console.error("Speech recognition error:", event.error);
+        if (event.error === "no-speech") {
+            voiceQueryDisplay.textContent = "No voice detected. Click the mic to try again.";
+        } else if (event.error === "not-allowed") {
+            voiceQueryDisplay.textContent = "Microphone access is blocked. Please check browser permissions.";
+        } else {
+            voiceQueryDisplay.textContent = `Error detecting speech: ${event.error}`;
+        }
+        resetVoiceStatus();
+    };
+
+    recognition.onend = () => {
+        isListening = false;
+        // If we are not currently thinking or speaking, reset the button UI
+        if (voiceStatus.textContent === "Listening to your voice...") {
+            resetVoiceStatus();
+        }
+    };
+
+    function speakResponse(text) {
+        // Clean markdown syntax or bold stars from response text to speak it clean
+        const cleanText = text.replace(/\*/g, "").replace(/#/g, "").replace(/-/g, " ").trim();
+
+        speechUtterance = new SpeechSynthesisUtterance(cleanText);
+        
+        // Find a clear English natural voice if available
+        const voices = synth.getVoices();
+        const enVoice = voices.find(v => v.lang.includes("en-US") || v.lang.includes("en-GB"));
+        if (enVoice) {
+            speechUtterance.voice = enVoice;
+        }
+
+        speechUtterance.onstart = () => {
+            voiceStatus.textContent = "AI speaking response...";
+            voiceStatusDot.style.backgroundColor = "#3b82f6"; // blue dot
+            voiceStatusDot.style.boxShadow = "0 0 10px #3b82f6";
+            btnVoiceMic.innerHTML = "🔊";
+            btnVoiceMic.style.backgroundColor = "rgba(59, 130, 246, 0.25)";
+            btnVoiceMic.style.borderColor = "#3b82f6";
+        };
+
+        speechUtterance.onend = () => {
+            voiceStatus.textContent = "AI Live Assistant Ready";
+            voiceStatusDot.style.backgroundColor = "#22c55e"; // green dot
+            voiceStatusDot.style.boxShadow = "none";
+            btnVoiceMic.innerHTML = "🎙️";
+            btnVoiceMic.style.backgroundColor = "rgba(99, 102, 241, 0.15)";
+            btnVoiceMic.style.borderColor = "var(--color-accent)";
+            voiceQueryDisplay.innerHTML += "<br><br><span style='color: var(--color-success); font-weight: 500;'>Doubt solved! Press play to resume the video.</span>";
+        };
+
+        speechUtterance.onerror = (e) => {
+            console.error("Speech synthesis error:", e);
+            resetVoiceStatus();
+        };
+
+        synth.speak(speechUtterance);
+    }
+
+    function resetVoiceStatus() {
+        isListening = false;
+        voiceStatus.textContent = "AI Live Assistant Ready";
+        voiceStatusDot.style.backgroundColor = "#22c55e"; // green dot
+        voiceStatusDot.style.boxShadow = "none";
+        btnVoiceMic.innerHTML = "🎙️";
+        btnVoiceMic.style.backgroundColor = "rgba(99, 102, 241, 0.15)";
+        btnVoiceMic.style.borderColor = "var(--color-accent)";
+    }
 }

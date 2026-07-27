@@ -275,7 +275,7 @@ def api_generate_video():
         
         def process_slide(slide):
             # 1. Fetch visual image
-            image_path = generate_image(slide["visual"], slide["scene"])
+            image_path = generate_image(slide["visual"], slide["scene"], slide_title=slide.get("title", ""))
             slide["image"] = image_path
             
             # 2. Fetch slide narration audio

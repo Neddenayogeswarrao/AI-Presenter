@@ -262,8 +262,24 @@
             <div id="compilationResults" style="display: none; max-width: 800px; margin: 0 auto;">
                 <div class="glass-card" style="padding: 24px; text-align: center;">
                     <div class="card-title">🎥 Finished Explainer Video</div>
-                    <div class="video-container" style="margin-bottom: 20px; border-radius: 12px; overflow: hidden; border: 1px solid var(--card-border);">
+                    <div class="video-container" style="margin-bottom: 20px; border-radius: 12px; overflow: hidden; border: 1px solid var(--card-border); position: relative;">
                         <video id="outputVideo" class="video-element" controls style="width: 100%; max-height: 480px; background: black;"></video>
+                    </div>
+
+                    <!-- AI Live Voice Assistant Widget -->
+                    <div id="voiceAssistantControl" style="margin-bottom: 24px; padding: 20px; border-radius: 12px; background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; align-items: center; gap: 12px;">
+                        <div style="font-weight: 600; font-size: 0.95rem; display: flex; align-items: center; gap: 8px;">
+                            <span id="voiceAssistantStatusDot" style="width: 10px; height: 10px; background: #22c55e; border-radius: 50%; display: inline-block; transition: all 0.3s ease;"></span>
+                            <span id="voiceAssistantStatus" style="color: var(--text-primary);">AI Live Voice Assistant Ready</span>
+                        </div>
+                        <div style="display: flex; gap: 12px; align-items: center;">
+                            <button type="button" id="btnVoiceMic" class="btn-primary" style="border-radius: 50%; width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; background: rgba(99, 102, 241, 0.15); border: 2px solid var(--color-accent); cursor: pointer; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(99,102,241,0.2);">
+                                🎙️
+                            </button>
+                        </div>
+                        <div id="voiceQueryDisplay" style="font-size: 0.85rem; color: var(--text-muted); text-align: center; max-width: 90%; min-height: 18px;">
+                            Have a doubt? Click the microphone. It will pause the video and let you speak.
+                        </div>
                     </div>
                     <div style="display: flex; justify-content: center;">
                         <button class="btn-secondary" onclick="resetToStart()" style="padding: 10px 20px; border-radius: 8px;">

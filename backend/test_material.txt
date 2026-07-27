@@ -1,0 +1,6 @@
+Machine learning is a method of data analysis that automates analytical model building.
+It is a branch of artificial intelligence based on the idea that systems can learn from data, identify patterns and make decisions with minimal human intervention.
+Supervised learning uses labeled datasets to train algorithms to classify data or predict outcomes accurately.
+Unsupervised learning analyzes and clusters unlabeled datasets to discover hidden patterns.
+Deep learning is a subset of machine learning based on artificial neural networks.
+It mimics the structure of the human brain to solve complex problems.
