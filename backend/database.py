@@ -47,7 +47,7 @@ def init_db():
 
 
 def create_user(username, password):
-    hashed = generate_password_hash(password)
+    hashed = generate_password_hash(password, method='pbkdf2:sha256')
     conn = get_db_connection()
     cursor = conn.cursor()
     try:
@@ -71,8 +71,13 @@ def verify_user(username, password):
     user = cursor.fetchone()
     conn.close()
 
-    if user and check_password_hash(user["password_hash"], password):
-        return {"id": user["id"], "username": user["username"]}
+    if user:
+        try:
+            if check_password_hash(user["password_hash"], password):
+                return {"id": user["id"], "username": user["username"]}
+        except ValueError as ve:
+            print(f"[WARNING] Password hash check failed (e.g. incompatible scrypt format): {ve}")
+            return None
     return None
 
 

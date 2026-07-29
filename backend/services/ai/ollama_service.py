@@ -76,10 +76,15 @@ Document Content:
 
     import os
     gemini_key = os.environ.get("GEMINI_API_KEY")
+    is_render = "RENDER" in os.environ
+
     if gemini_key:
         try:
-            url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={gemini_key}"
-            headers = {"Content-Type": "application/json"}
+            url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent"
+            headers = {
+                "Content-Type": "application/json",
+                "x-goog-api-key": gemini_key
+            }
             payload = {
                 "contents": [{
                     "parts": [{"text": prompt}]
@@ -96,7 +101,12 @@ Document Content:
             text_res = result["candidates"][0]["content"]["parts"][0]["text"]
             return text_res
         except Exception as e:
-            print("[WARNING] Gemini API failed, falling back to Ollama:", e)
+            print("[WARNING] Gemini API failed:", e)
+            if is_render:
+                raise RuntimeError(f"Gemini API request failed: {e}. Please check that your GEMINI_API_KEY environment variable on Render is correct and active.")
+
+    if is_render:
+        raise ValueError("GEMINI_API_KEY environment variable is missing or empty on Render. Please configure it in your Render dashboard under the Environment tab.")
 
     try:
         response = requests.post(

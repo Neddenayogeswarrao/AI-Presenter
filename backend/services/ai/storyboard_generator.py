@@ -177,31 +177,66 @@ STRICT VISUAL PROMPT RULES:
 Teaching Script:
 {script}
 """
-    try:
-        response = requests.post(
-            OLLAMA_URL,
-            json={
-                "model": MODEL,
-                "prompt": prompt,
-                "stream": False,
-                "options": {
+    import os
+    gemini_key = os.environ.get("GEMINI_API_KEY")
+    is_render = "RENDER" in os.environ
+    storyboard = []
+    
+    if gemini_key:
+        try:
+            url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent"
+            headers = {
+                "Content-Type": "application/json",
+                "x-goog-api-key": gemini_key
+            }
+            payload = {
+                "contents": [{
+                    "parts": [{"text": prompt}]
+                }],
+                "generationConfig": {
                     "temperature": 0.2,
-                    "top_p": 0.9
+                    "topP": 0.9
                 }
-            },
-            timeout=300
-        )
-        response.raise_for_status()
-        result = response.json()["response"]
+            }
+            print("[INFO] Generating storyboard using Gemini API...")
+            response = requests.post(url, json=payload, headers=headers, timeout=60)
+            response.raise_for_status()
+            result = response.json()["candidates"][0]["content"]["parts"][0]["text"]
+            result = result.replace("```json", "").replace("```", "").strip()
+            storyboard = safe_load_json(result)
+        except Exception as e:
+            print("[WARNING] Gemini storyboard failed:", e)
+            if is_render:
+                raise RuntimeError(f"Gemini API storyboard failed: {e}. Please check that your GEMINI_API_KEY environment variable on Render is correct and active.")
 
-        print("\n========== RAW OLLAMA RESPONSE ==========\n")
-        print(result)
-        print("\n=========================================\n")
+    if not storyboard:
+        if is_render:
+            raise ValueError("GEMINI_API_KEY environment variable is missing or empty on Render. Please configure it in your Render dashboard under the Environment tab.")
+        try:
+            response = requests.post(
+                OLLAMA_URL,
+                json={
+                    "model": MODEL,
+                    "prompt": prompt,
+                    "stream": False,
+                    "options": {
+                        "temperature": 0.2,
+                        "top_p": 0.9
+                    }
+                },
+                timeout=300
+            )
+            response.raise_for_status()
+            result = response.json()["response"]
 
-        storyboard = safe_load_json(result)
-    except Exception as e:
-        print(f"\n[ERROR] Storyboard generation failed: {e}\n")
-        storyboard = []
+            print("\n========== RAW OLLAMA RESPONSE ==========\n")
+            print(result)
+            print("\n=========================================\n")
+
+            storyboard = safe_load_json(result)
+        except Exception as e:
+            print(f"\n[ERROR] Storyboard generation failed: {e}\n")
+            storyboard = []
 
     slides = []
 

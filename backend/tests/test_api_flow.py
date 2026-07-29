@@ -6,14 +6,18 @@ BASE_URL = "http://127.0.0.1:5000"
 
 def test_pipeline():
     session = requests.Session()
+    import uuid
+    rand_username = f"testuser_{uuid.uuid4().hex[:8]}"
+    print(f"Using test username: {rand_username}")
+    
     print("--- 1. Testing Registration ---")
-    reg_data = {"username": "testuser_api_val", "password": "password123"}
+    reg_data = {"username": rand_username, "password": "password123"}
     resp = session.post(f"{BASE_URL}/api/register", json=reg_data)
     print("Status:", resp.status_code)
     print("Response:", resp.json())
     
     print("\n--- 2. Testing Login ---")
-    login_data = {"username": "testuser_api_val", "password": "password123"}
+    login_data = {"username": rand_username, "password": "password123"}
     resp = session.post(f"{BASE_URL}/api/login", json=login_data)
     print("Status:", resp.status_code)
     print("Response:", resp.json())
