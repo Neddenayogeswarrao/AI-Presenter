@@ -232,7 +232,10 @@ class VideoService:
                     preset="ultrafast"
                 )
                 audio_output_path = output_path.replace(".mp4", ".wav")
-                final.audio.write_audiofile(audio_output_path, fps=44100, logger=None)
+                if final.audio:
+                    final.audio.write_audiofile(audio_output_path, fps=44100, logger=None)
+        else:
+            # Standard video compile without avatar overlays
             is_render = "RENDER" in os.environ
             render_fps = 6 if is_render else 8
             render_threads = 1 if is_render else 4
@@ -247,7 +250,8 @@ class VideoService:
                 preset="ultrafast"
             )
             audio_output_path = output_path.replace(".mp4", ".wav")
-            final.audio.write_audiofile(audio_output_path, fps=44100, logger=None)
+            if final.audio:
+                final.audio.write_audiofile(audio_output_path, fps=44100, logger=None)
 
         # Close all audio file clips to release handles on Windows
         for c in clips:
