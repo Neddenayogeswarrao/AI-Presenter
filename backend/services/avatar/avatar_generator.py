@@ -66,7 +66,7 @@ def generate_avatar_clip(audio, avatar_label="teacher_greenscreen_portrait", siz
     # Check cache first
     if not os.path.isfile(avatar_image_path):
         from services.image.image_generator import generate_image
-        prompt = "3D Disney Pixar character style portrait of a friendly young male teacher with black glasses, modern hairstyle, warm smile, wearing a smart casual blue full-sleeve shirt, looking at camera, solid chroma key green (0, 255, 0) background, high facial detail, realistic lighting, 4k rendering, octane render"
+        prompt = "Professional realistic photo portrait of a distinguished university professor with gray hair and glasses, wearing a suit, warm smile, looking at camera, solid chroma key green (0, 255, 0) background, highly detailed skin texture, realistic corporate lighting, 4k resolution"
         generated_path = generate_image(prompt, avatar_label, wrap_style=False)
         if generated_path and os.path.isfile(generated_path):
             try:

@@ -170,8 +170,10 @@ class VideoService:
 
         final_mixed_audio = _add_bg_music(final.audio, final.duration)
 
-        # 6. Retrieve Avatar Clip (Completely disabled per project requirements)
-        avatar_clip = None
+        # 6. Retrieve Avatar Clip (Enabled for realistic professor presentations)
+        from services.avatar.avatar_generator import generate_avatar_clip
+        avatar_clip = generate_avatar_clip(final_mixed_audio)
+        is_greenscreen = True
 
         # 7. Apply Overlay & Write Output MP4 using speed presets
         if avatar_clip:
@@ -179,7 +181,7 @@ class VideoService:
                 if is_greenscreen:
                     from moviepy.video.fx.mask_color import mask_color
                     # Sample exact green screen backdrop color to key it out perfectly!
-                    target_color = [0, 255, 0]
+                    target_color = [34, 197, 94] # standard green
                     avatar_img_path = "outputs/images/scene_teacher_greenscreen_portrait.png"
                     if os.path.exists(avatar_img_path):
                         try:
